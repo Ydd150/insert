@@ -1,0 +1,31 @@
+INSERT INTO db_L2.taq_sh (
+    Symbol, TradingDate, TradingTime, PreClosePrice, OpenPrice, HighPrice, LowPrice, LastPrice,
+    TradeStatus, SellLevelNo, SellPrice, BuyPrice, BuyLevelNo, SellVolume, BuyVolume,
+    TotalNo, TotalVolume, TotalAmount, TotalBuyOrderVolume, WtAvgBuyPrice, BondWtAvgBuyPrice,
+    TotalSellOrderVolume, WtAvgSellPrice, BondWtAvgSellPrice, IOPV, YTM, UNIX, Market, ClosePrice,
+    TotalBuyOrderNo, TotalSellOrderNo, ETFBuyNo, ETFBuyVolume, ETFBuyAmount, ETFSellNo, ETFSellVolume, ETFSellAmount,
+    WithdrawBuyNo, WithdrawBuyVolume, WithdrawBuyAmount, WithdrawSellNo, WithdrawSellVolume, WithdrawSellAmount,
+    TotalBuyNo, TotalSellNo, MaxBuyDuration, MaxSellDuration, BuyOrderNo, SellOrderNo, SecurityID
+)
+SELECT
+    Symbol,
+    toDate(parseDateTimeBestEffort(toString(TradingDate))) AS TradingDate,
+    TradingTime,
+    PreClosePrice, OpenPrice, HighPrice, LowPrice, LastPrice,
+    TradeStatus, SellLevelNo,
+    array(SellPrice01, SellPrice02, SellPrice03, SellPrice04, SellPrice05, SellPrice06, SellPrice07, SellPrice08, SellPrice09, SellPrice10) as SellPrice,
+    array(BuyPrice01, BuyPrice02, BuyPrice03, BuyPrice04, BuyPrice05, BuyPrice06, BuyPrice07, BuyPrice08, BuyPrice09, BuyPrice10) as BuyPrice,
+    BuyLevelNo,
+    array(SellVolume01, SellVolume02, SellVolume03, SellVolume04, SellVolume05, SellVolume06, SellVolume07, SellVolume08, SellVolume09, SellVolume10) as SellVolume,
+    array(BuyVolume01, BuyVolume02, BuyVolume03, BuyVolume04, BuyVolume05, BuyVolume06, BuyVolume07, BuyVolume08, BuyVolume09, BuyVolume10) as BuyVolume,
+    TotalNo, TotalVolume, TotalAmount, TotalBuyOrderVolume, WtAvgBuyPrice, BondWtAvgBuyPrice,
+    TotalSellOrderVolume, WtAvgSellPrice, BondWtAvgSellPrice, IOPV, YTM, UNIX, Market, ClosePrice,
+    array(TotalBuyOrderNo01,TotalBuyOrderNo02,TotalBuyOrderNo03,TotalBuyOrderNo04,TotalBuyOrderNo05,TotalBuyOrderNo06,TotalBuyOrderNo07,TotalBuyOrderNo08,TotalBuyOrderNo09,TotalBuyOrderNo10) as TotalBuyOrderNo,
+    array(TotalSellOrderNo01,TotalSellOrderNo02,TotalSellOrderNo03,TotalSellOrderNo04,TotalSellOrderNo05,TotalSellOrderNo06,TotalSellOrderNo07,TotalSellOrderNo08,TotalSellOrderNo09,TotalSellOrderNo10) as TotalSellOrderNo,
+    ETFBuyNo, ETFBuyVolume, ETFBuyAmount, ETFSellNo, ETFSellVolume, ETFSellAmount,
+    WithdrawBuyNo, WithdrawBuyVolume, WithdrawBuyAmount, WithdrawSellNo, WithdrawSellVolume, WithdrawSellAmount,
+    TotalBuyNo, TotalSellNo, MaxBuyDuration, MaxSellDuration, BuyOrderNo, SellOrderNo, SecurityID
+FROM file('{file_path}', Parquet)
+SETTINGS
+    max_execution_time = 3600,
+    receive_timeout = 3600

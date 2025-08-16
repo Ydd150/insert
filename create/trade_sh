@@ -1,0 +1,38 @@
+INSERT INTO db_L2.trade_sh
+(
+    Symbol,
+    TradingDate,
+    TradingTime, 
+    RecID,
+    TradeChannel,
+    TradePrice, 
+    TradeVolume,
+    TradeAmount,
+    UNIX, 
+    Market,
+    BuyRecID,
+    SellRecID,
+    BuySellFlag,
+    SecurityID,
+    RecNO
+)
+SELECT  
+    Symbol,
+    toDate(parseDateTimeBestEffort(toString(TradingDate))) AS TradingDate,
+    TradingTime, 
+    RecID,
+    TradeChannel,
+    TradePrice, 
+    TradeVolume,
+    TradeAmount,
+    UNIX, 
+    Market,
+    BuyRecID,
+    SellRecID,
+    BuySellFlag,
+    SecurityID,
+    RecNO
+FROM file('{file_path}', Parquet)
+SETTINGS 
+    max_execution_time = 3600,
+    receive_timeout = 3600

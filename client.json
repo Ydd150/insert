@@ -1,0 +1,7 @@
+{
+    "host": "localhost",
+    "port": 8123,
+    "username": "admin",
+    "password": "123456",
+    "database": "db_L2"
+}

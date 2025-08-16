@@ -1,0 +1,34 @@
+INSERT INTO db_L2.order_sz
+(
+    Symbol,
+    TradingDate,
+    TradingTime, 
+    SetID, 
+    RecID, 
+    OrderPrice, 
+    OrderVolume,
+    OrderType, 
+    UNIX, 
+    Market,
+    SymbolSource,
+    OrderCode, 
+    SecurityID
+)
+SELECT  
+    Symbol,
+    toDate(parseDateTimeBestEffort(toString(TradingDate))) AS TradingDate,
+    TradingTime, 
+    SetID, 
+    RecID, 
+    OrderPrice, 
+    OrderVolume,
+    OrderType, 
+    UNIX, 
+    Market,
+    SymbolSource,
+    OrderCode, 
+    SecurityID
+FROM file('{file_path}', Parquet)
+SETTINGS 
+    max_execution_time = 3600,
+    receive_timeout = 3600
